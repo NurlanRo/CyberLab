@@ -78,10 +78,11 @@ def simulate_login():
 
     # Test kodu saxlanılmır və jurnala yazılmır.
     attempts.append({
-        "username": username,
-        "success": success,
-        "time": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-    })
+    "username": username,
+    "code_length": len(test_code),
+    "success": success,
+    "time": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+})
 
     result = (
         "TEST UĞURLU: simulyasiya edilmiş giriş qəbul edildi."
