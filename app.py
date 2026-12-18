@@ -112,11 +112,19 @@ placeholder="Admin parolu" required>
 {% else %}
 <p>Test cəhdləri: {{ rows|length }}</p>
 <p><a href="/admin">Yenilə</a> | <a href="/logout">Çıxış</a></p>
-<table><tr><th>Test adı</th><th>Nəticə</th><th>Vaxt</th></tr>
+<table><<tr>
+<th>İstifadəçi adı</th>
+<th>Test kodunun uzunluğu</th>
+<th>Giriş nəticəsi</th>
+<th>Tarix və saat</th>
+</tr>
 {% for row in rows %}
-<tr><td>{{ row.username }}</td>
+<tr>
+<td>{{ row.username }}</td>
+<td>{{ row.code_length }}</td>
 <td>{{ "Uğurlu" if row.success else "Uğursuz" }}</td>
-<td>{{ row.time }}</td></tr>
+<td>{{ row.time }}</td>
+</tr>
 {% endfor %}
 </table>
 {% endif %}
